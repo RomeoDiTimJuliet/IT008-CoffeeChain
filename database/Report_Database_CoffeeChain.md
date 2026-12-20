@@ -123,8 +123,3 @@ Các giá trị hợp lệ của `Expenses.Category` gồm `ELECTRICITY` (điệ
 
 > **Lưu ý**  
 > Script chỉ kiểm tra sự tồn tại của database trước khi tạo. Các lệnh tạo bảng và chỉ mục chạy trực tiếp. Nếu đã có phiên bản 8 bảng, cần chuyển đổi dữ liệu riêng hoặc dùng một môi trường mới. Chạy lại script sẽ không tự nâng cấp cấu trúc cũ.
-
-
-## 8. Nâng cấp database 6 bảng đã có dữ liệu
-
-Chạy [001_AddProductsIsActivate.sql](./migrations/001_AddProductsIsActivate.sql) trong SSMS. Lần đầu thêm cột, mọi sản phẩm hiện có nhận giá trị `1`. Nếu cột đã tồn tại, script giữ nguyên trạng thái từng sản phẩm.
