@@ -48,6 +48,7 @@ Mỗi bảng có khóa chính (PK) là `Id` tự tăng từ 1, bước tăng 1. 
 | `Id` | `INT` | Không | PK |
 | `Name` | `NVARCHAR(120)` | Không | Tên sản phẩm |
 | `CurrentPrice` | `DECIMAL(18,2)` | Không | Giá hiện tại dùng chung cho toàn chuỗi, không âm |
+| `IsActivate` | `BIT` | Không | Mặc định `1` (đang bán), `0` (ngừng bán) |
 
 ### 3.4. `Orders` — Đơn đã thanh toán
 
@@ -98,6 +99,7 @@ Các giá trị hợp lệ của `Expenses.Category` gồm `ELECTRICITY` (điệ
 
 ## 5. Quy tắc chuẩn bị và cập nhật dữ liệu
 
+- **Trạng thái bán.** Chỉ chọn sản phẩm có `IsActivate = 1` khi lập đơn mới. Báo cáo lịch sử tính cả sản phẩm đã ngừng bán.
 - **Giá lịch sử.** Khi giá bán hiện tại thay đổi, chỉ cập nhật `Products.CurrentPrice`. Giữ nguyên `OrderItems.UnitPrice` của đơn cũ.
 - **Tổng tiền.** Khi tạo dữ liệu mẫu, mỗi đơn cần ít nhất một dòng chi tiết và `TotalAmount` phải bằng tổng `Quantity × UnitPrice` của các dòng đó. Script không tự tính hoặc kiểm tra hai điều kiện này.
 - **Chi phí.** Ứng dụng tự gán `UpdatedAt` khi sửa khoản chi nếu cần theo dõi thời điểm chỉnh sửa.
@@ -121,3 +123,8 @@ Các giá trị hợp lệ của `Expenses.Category` gồm `ELECTRICITY` (điệ
 
 > **Lưu ý**  
 > Script chỉ kiểm tra sự tồn tại của database trước khi tạo. Các lệnh tạo bảng và chỉ mục chạy trực tiếp. Nếu đã có phiên bản 8 bảng, cần chuyển đổi dữ liệu riêng hoặc dùng một môi trường mới. Chạy lại script sẽ không tự nâng cấp cấu trúc cũ.
+
+
+## 8. Nâng cấp database 6 bảng đã có dữ liệu
+
+Chạy [001_AddProductsIsActivate.sql](./migrations/001_AddProductsIsActivate.sql) trong SSMS. Lần đầu thêm cột, mọi sản phẩm hiện có nhận giá trị `1`. Nếu cột đã tồn tại, script giữ nguyên trạng thái từng sản phẩm.
